@@ -43,13 +43,21 @@ instead of showing nothing or inventing data.
 Every pool row is Solana onchain data: pool address, DEX, creation time, reserve and
 volume — all on Solana. No wallet is needed to read it.
 
+## Screenshots
+
+Taken 6 Dec 2026 from the app running locally with live CoinGecko data
+(keyless — no key is shown anywhere):
+
+![Dashboard — hero stats and survival curve](screenshots/01-dashboard.png)
+![Launchpad survival — curve and age-bucket table](screenshots/02-survival.png)
+![Narrative rotation — sector share, movers and weekly note](screenshots/03-narrative.png)
+
 ## How to run locally
 
 ```bash
-cd analytics-launchpad-survival
 python3 server.py        # http://localhost:8000
-# with the Analyst key (claim form by 12 Dec 2026):
-COINGECKO_API_KEY=xxx python3 server.py
+# With your Analyst key (optional — see .env.example; never commit a real key):
+COINGECKO_API_KEY=your_key_here python3 server.py
 ```
 
 Or serve statically (`python3 -m http.server`) — the app then calls the public API
@@ -78,9 +86,7 @@ Full fetch log: `VERIFY.md`.
 - The public API refuses single-pool lookup and OHLCV without a key (verified 401),
   so cohort re-check in public mode matches pools still visible in the new/trending
   lists; a pool that dropped out is "not visible", not "dead". With the Analyst key
-  (via `server.py`) direct lookup works. **Key status:** Analyst access claimed
-  6 Dec 2026 15:02 WIB via the CoinGecko form — key to arrive by email at
-  hitssolana@gmail.com; until it lands, the app runs on the public API + snapshots.
+  (via `server.py`) direct lookup works. **Key status:** Analyst access claimed 6 Dec 2026 15:02 WIB via the CoinGecko form and connected the same day (6 Dec 2026 15:07 WIB). When served via `server.py` with `COINGECKO_API_KEY` set, the app uses the key automatically; otherwise it runs keyless on the public API + labelled snapshots.
 - `coins/categories` has no week-on-week history endpoint; sector 7d is the
   market-cap-weighted 7d move of each sector's top 5 coins, and true week-on-week
   share comparison unlocks after a second weekly snapshot (the app stores one
