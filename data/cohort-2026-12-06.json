@@ -1,0 +1,208 @@
+{
+  "snapshot_utc": "2026-12-06T08:00:00Z",
+  "source_endpoint": "GET /onchain/networks/solana/new_pools?page=1",
+  "network": "solana",
+  "note": "Day-0 cohort: the 20 newest Solana pools at snapshot time. Re-check on day 7 (13 Dec) and day 30 (5 Jan) to measure true survival.",
+  "pools": [
+    {
+      "pool_address": "8GLQ9SpX1oMonomNxPbdxTe3YFecYcwSvBHQ49b9qsxT",
+      "name": "trench / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:58:26Z",
+      "base_token_id": "solana_WGKKgv4bYUuti2EZ6N6NFzCowidFTgBZexEUEckpump",
+      "fdv_usd": "2616.560232",
+      "reserve_usd_day0": "576.344275681236",
+      "volume_24h_usd_day0": "36.9150750163"
+    },
+    {
+      "pool_address": "DQ6gVWnKVKoP4ck2KksJp9pjzGN3SuvoHAWBt7kPdSn9",
+      "name": "$santa / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:58:13Z",
+      "base_token_id": "solana_8GpvLEEpLnQBChb44NL2vQ8roPV9LuVaKkudQJkXpump",
+      "fdv_usd": "1659.477589",
+      "reserve_usd_day0": "1317.0721",
+      "volume_24h_usd_day0": "1.3737997705"
+    },
+    {
+      "pool_address": "X5WFkhDrfNbUTqupTH2yfJK6EwZaVA42ydJLFB2LvEk",
+      "name": "$BWIZ / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:58:10Z",
+      "base_token_id": "solana_861viv6C1Bxu6DSj9VgmrcYJFy4nbo6jeVUsMd1cpump",
+      "fdv_usd": "8289.792976",
+      "reserve_usd_day0": "3247.1082",
+      "volume_24h_usd_day0": "182.2495659376"
+    },
+    {
+      "pool_address": "3WAEYkifKZ9V3hwHjAttHEzKTG9wxLBpv3iu2fXa8VMp",
+      "name": "wifmas / SOL",
+      "dex": "meteora-damm-v2",
+      "pool_created_at": "2026-12-06T07:58:07Z",
+      "base_token_id": "solana_6qxybrCiCEoYL1BnnYrtkz1bxBTBDVwuF1XdmM9CD5GP",
+      "fdv_usd": "18731.46363",
+      "reserve_usd_day0": "1391.2873",
+      "volume_24h_usd_day0": "675.7379209077"
+    },
+    {
+      "pool_address": "6TLc1teNMFtPuri6fVUMwJfG2fR6qi7wcoJ1AcKce9Yz",
+      "name": "Meu / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:58:04Z",
+      "base_token_id": "solana_CYBsJajtxxnntv3Kcg6GQmKnB637suNM65vdMSuepump",
+      "fdv_usd": "1659.34801",
+      "reserve_usd_day0": "1316.02890635395",
+      "volume_24h_usd_day0": "0.9851827091"
+    },
+    {
+      "pool_address": "9amZLDC3EWhKuZrwcKCzkFqC3LT7hm8xhRD62hB2FPMx",
+      "name": "$QSPK / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:58:03Z",
+      "base_token_id": "solana_9oHCcbt9amvQ3mtdfmjAte8PwWfsBbiobUrfHACfpump",
+      "fdv_usd": "3412.936218",
+      "reserve_usd_day0": "1351.3077",
+      "volume_24h_usd_day0": "13.8139338111"
+    },
+    {
+      "pool_address": "EaxQCigVMDEnhQ5nZezbTShswqp4gZpUDnSmFCZRCivb",
+      "name": "BetOnBlak / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:58:02Z",
+      "base_token_id": "solana_EVP5VDA9zteTTd1dW8uSYjmz5tQc5oedyP4xgUGApump",
+      "fdv_usd": "3103.885438",
+      "reserve_usd_day0": "1328.6948",
+      "volume_24h_usd_day0": "32.081258177"
+    },
+    {
+      "pool_address": "D2K2DXgRykuqTgmoBMhj59nmgaWMa78Qi3uBV9uj21vU",
+      "name": "teeth / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:57:59Z",
+      "base_token_id": "solana_9Gd3aTNwYqSeU1TPE7AAe4Fp8DhAKR3UMz22ZD9kpump",
+      "fdv_usd": "1987.5348028",
+      "reserve_usd_day0": "1049.2635",
+      "volume_24h_usd_day0": "67.0843172772"
+    },
+    {
+      "pool_address": "GFW7EaVrX3fHTR2sWMffc6B2KBXyHe4nJV9NhSywhDm2",
+      "name": "$AURA / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:57:55Z",
+      "base_token_id": "solana_7xgV964t3JwjpMiXXSRuYZJiZWvuMtVsMihG5WKRpump",
+      "fdv_usd": "2376.65934",
+      "reserve_usd_day0": "948.594095960617",
+      "volume_24h_usd_day0": "57.7401207111"
+    },
+    {
+      "pool_address": "HQvvuWEPQ2BvKT5DrwUGYrXgW72LZXnWi4YV2P7tDrp4",
+      "name": "FALLEN / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:57:53Z",
+      "base_token_id": "solana_HepuD2jai21XbzSuRDQGmLGGsbTmZ6HAwDgmzpF5pump",
+      "fdv_usd": "1717.967791",
+      "reserve_usd_day0": "1362.2255",
+      "volume_24h_usd_day0": "35.8134954223"
+    },
+    {
+      "pool_address": "AQgeugQm84mpp5at6miUfKAuSASSyinQUePSMuetCYCM",
+      "name": "WO2020060606 / GOOGLx",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:57:53Z",
+      "base_token_id": "solana_C4ZiyEKEVZWghqVdF5qYNucztKhve4uuauA6gvSfpump",
+      "fdv_usd": "4547.554751",
+      "reserve_usd_day0": "3227.5377",
+      "volume_24h_usd_day0": "3209.3965929726"
+    },
+    {
+      "pool_address": "2BuH915rWGiqEmFZ4NYR6HW42gf4K9WS6E1D7eyPP5i8",
+      "name": "ATTESTA / SOL",
+      "dex": "meteora-damm-v2",
+      "pool_created_at": "2026-12-06T07:57:52Z",
+      "base_token_id": "solana_FQTEFQZzBsGcRcthWdk8ewd6pQmEqpcqH8Ruw5vZefRG",
+      "fdv_usd": "38176.15858",
+      "reserve_usd_day0": "1607.3653",
+      "volume_24h_usd_day0": "761.3414051813"
+    },
+    {
+      "pool_address": "67cch2jGErgonbWVCjB1QWwDXb5TbK5jeS368vLwbTMJ",
+      "name": "Jesus / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:57:51Z",
+      "base_token_id": "solana_5B6cvHTy3rWBpv7FXAkiVc4aExECTSR73EnGg2Nypump",
+      "fdv_usd": "1664.040886",
+      "reserve_usd_day0": "1335.1977",
+      "volume_24h_usd_day0": "2648.1660854549"
+    },
+    {
+      "pool_address": "A8vibNgCRvtnrdtnSkSGuXhyfq9yQjqFvxszqRFzCfcK",
+      "name": "wifmas / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:57:42Z",
+      "base_token_id": "solana_rSgsUA6UapqgxABThwLp64GxfU5RmvD7pMXtqR3pump",
+      "fdv_usd": "1659.299836",
+      "reserve_usd_day0": "1316.2494",
+      "volume_24h_usd_day0": "1.1662725772"
+    },
+    {
+      "pool_address": "HLTLQPaaG9eWELWkcBkuVBvaHFzJCitGaBnBYmofMRLM",
+      "name": "SCUM / SOL",
+      "dex": "pumpswap",
+      "pool_created_at": "2026-12-06T07:57:41Z",
+      "base_token_id": "solana_B2ZMHQTMeVfg8RuSDLxEN1uZiaobSkQ4opDHmtrJJLNC",
+      "fdv_usd": "5901.361862",
+      "reserve_usd_day0": "10887.4357",
+      "volume_24h_usd_day0": "4118.4042129084"
+    },
+    {
+      "pool_address": "7vy64XcbszPkSRnk7Nyr4FGDUvUYas5D53Q2azHcco2j",
+      "name": "GREED / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:57:40Z",
+      "base_token_id": "solana_4TcsEJaLiGNcT2sW8ooKk49LrQiJcdbkLYg5bEtzpump",
+      "fdv_usd": "1658.497759",
+      "reserve_usd_day0": "1316.6979",
+      "volume_24h_usd_day0": "587.4677651173"
+    },
+    {
+      "pool_address": "7mqyobp1HJKJD1KrREUtfPBEERHKX6Fo6Q3PxLpBHH1B",
+      "name": "$CAT / SOL",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:57:39Z",
+      "base_token_id": "solana_CWzUJjUxkCGbryfX54BQckwm28SB1fMYDGKKcES5pump",
+      "fdv_usd": "3523.40226",
+      "reserve_usd_day0": "1397.2951",
+      "volume_24h_usd_day0": "76.263488534"
+    },
+    {
+      "pool_address": "6MWyNNPKrBiMd6pnSwASdaSKFKrqGGGMKFbZropfPEag",
+      "name": "FOLD / SOL",
+      "dex": "meteora-damm-v2",
+      "pool_created_at": "2026-12-06T07:57:38Z",
+      "base_token_id": "solana_Gzc53cV7hweXezjdkeCoqFmmUKL9WrWiz69pTSwLM444",
+      "fdv_usd": "30678.90793",
+      "reserve_usd_day0": "1527.1753",
+      "volume_24h_usd_day0": "158.6095329184"
+    },
+    {
+      "pool_address": "3oM8Lt3zo2jtMDod2N5p58gxmtzuptDfrcbosS4FCzk4",
+      "name": "GTAVI / USDC",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:57:34Z",
+      "base_token_id": "solana_zat7gW92QM7bxb6rekUKei5jotdq7yHd1MkJKnGpump",
+      "fdv_usd": "427.7400714",
+      "reserve_usd_day0": "145.508",
+      "volume_24h_usd_day0": "240.2481022198"
+    },
+    {
+      "pool_address": "4fkjmXupTK97QZ2dPHLU5U7ooixbVRxpKiLjoF1gtdLw",
+      "name": "Everhalls / FOLD",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-06T07:57:31Z",
+      "base_token_id": "solana_7GCmrVYpuPxKNQCoDEjDwhLB4BXdYNzWuJG8KmtgJnre",
+      "fdv_usd": "1549.812901",
+      "reserve_usd_day0": "1210.5896",
+      "volume_24h_usd_day0": "615.537558135"
+    }
+  ]
+}
