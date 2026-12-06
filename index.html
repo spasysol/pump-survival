@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pump Survival — Launchpad survival + narrative rotation (Solana)</title>
+<meta name="description" content="How many Solana launches still have real liquidity after 7 and 30 days, by launchpad/DEX — plus which narrative is rotating in. Built on CoinGecko API data.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <div>
+      <h1>PUMP SURVIVAL</h1>
+      <p class="tagline">Launchpad survival + narrative rotation — Solana, measured with CoinGecko data</p>
+    </div>
+  </div>
+  <div class="status" id="dataStatus"><span class="dot pulse"></span><span id="dataStatusText">Loading live CoinGecko data…</span></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-stat"><span class="num" id="heroPools">—</span><span class="lbl">pools in today's sample</span></div>
+    <div class="hero-stat"><span class="num" id="heroAlive">—</span><span class="lbl">still have real liquidity*</span></div>
+    <div class="hero-stat"><span class="num" id="heroPump">—</span><span class="lbl">of newest launches are pump.fun</span></div>
+    <div class="hero-stat"><span class="num" id="heroSector">—</span><span class="lbl" id="heroSectorLbl">sector leading the 7-day rotation</span></div>
+    <p class="fine">* “Real liquidity” = reserve ≥ $1,000 and 24h volume &gt; $0. See Methodology — this is a cross-sectional snapshot, not a finished longitudinal cohort. The Day-0 cohort below is being tracked for the true 7- and 30-day read.</p>
+  </section>
+
+  <section class="panel" id="survival">
+    <div class="panel-head">
+      <h2>1 · Launchpad survival</h2>
+      <span class="src">Source: <code>GET /onchain/networks/solana/new_pools</code> + <code>GET /onchain/networks/solana/trending_pools</code></span>
+    </div>
+    <p class="lede">Every Solana token is born in a pool. Most die within hours. This panel asks, of the pools we can see right now, how many still hold real money — split by age and by DEX (the DEX is the launchpad proxy: <b>pump-fun</b> = fresh Pump.fun launches, <b>pumpswap</b> = graduated, <b>raydium / meteora / orca</b> = migrated or established venues).</p>
+    <div class="chart-wrap">
+      <h3>Survival curve — % of pools with real liquidity, by pool age</h3>
+      <div id="survivalChart" class="chart" role="img" aria-label="Survival curve chart"></div>
+      <p class="fine" id="survivalNote"></p>
+    </div>
+    <div class="tables">
+      <div>
+        <h3>By age bucket</h3>
+        <table id="ageTable"><thead><tr><th>Pool age</th><th>Pools</th><th>Alive</th><th>Alive %</th><th>Median reserve</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div>
+        <h3>By DEX / launchpad</h3>
+        <table id="dexTable"><thead><tr><th>DEX</th><th>Pools</th><th>Alive</th><th>Alive %</th><th>Median reserve</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+    <h3>Newest pools right now</h3>
+    <table id="newPoolsTable"><thead><tr><th>Pool</th><th>DEX</th><th>Created (UTC)</th><th>Age</th><th>Reserve</th><th>24h vol</th><th>Verdict</th></tr></thead><tbody></tbody></table>
+    <p class="fine">Pool address, DEX and creation time are onchain Solana data served by CoinGecko. Click a pool name to open it on CoinGecko.</p>
+  </section>
+
+  <section class="panel" id="cohort">
+    <div class="panel-head">
+      <h2>2 · The Day-0 cohort — true 7 / 30-day survival</h2>
+      <span class="src">Source: <code>data/cohort-2026-12-06.json</code> (snapshot of <code>new_pools</code>, 6 Dec 2026 08:00 UTC)</span>
+    </div>
+    <p class="lede">A snapshot is not a survival study. So at 08:00 UTC on 6 Dec 2026 we froze the 20 newest Solana pools as a cohort. Re-check them on <b>Day 7 (13 Dec)</b> and <b>Day 30 (5 Jan)</b>: a pool survives if it still has reserve ≥ $1,000. Until then, Day 7 / Day 30 honestly read <b>“pending — cohort too young”</b>, not a made-up number.</p>
+    <div class="cohort-grid">
+      <div class="cohort-card"><span class="num" id="cohortN">20</span><span class="lbl">pools frozen at Day 0</span></div>
+      <div class="cohort-card"><span class="num" id="cohortDay7">PENDING</span><span class="lbl">alive at Day 7 — 13 Dec 2026</span></div>
+      <div class="cohort-card"><span class="num" id="cohortDay30">PENDING</span><span class="lbl">alive at Day 30 — 5 Jan 2027</span></div>
+      <div class="cohort-card"><span class="num" id="cohortPump">16 / 20</span><span class="lbl">born on pump.fun</span></div>
+    </div>
+    <div class="btn-row">
+      <button id="btnSnapshot" type="button">Snapshot today's newest pools as a cohort</button>
+      <button id="btnRecheck" type="button">Re-check my saved cohorts</button>
+      <span class="fine" id="cohortMsg">Saved cohorts live in your browser (localStorage). Re-check matches pools still visible in today's new/trending lists; a direct per-pool lookup needs the CoinGecko Pro key — see README.</span>
+    </div>
+    <div id="savedCohorts"></div>
+  </section>
+
+  <section class="panel" id="rotation">
+    <div class="panel-head">
+      <h2>3 · Narrative rotation tracker</h2>
+      <span class="src">Source: <code>GET /coins/categories</code> + <code>GET /coins/markets?category=…&amp;price_change_percentage=7d</code></span>
+    </div>
+    <p class="lede">Which Solana-adjacent narrative is actually getting the money this week — AI, DePIN, payments, RWA, memes? Share of the six tracked sectors by market cap, and the market-cap-weighted 7-day move of each sector's top 5 coins.</p>
+    <div class="chart-wrap">
+      <h3>Sector share of tracked market cap</h3>
+      <div id="sectorBars" class="bars"></div>
+    </div>
+    <table id="sectorTable"><thead><tr><th>Sector</th><th>Market cap</th><th>Share</th><th>24h</th><th>7d (top-5 weighted)</th><th>Signal</th></tr></thead><tbody></tbody></table>
+    <h3>Biggest 7-day movers among sector leaders</h3>
+    <table id="moversTable"><thead><tr><th>Coin</th><th>Sector</th><th>Market cap</th><th>7d</th></tr></thead><tbody></tbody></table>
+    <div class="note-box">
+      <h3>✎ Auto-written weekly note <span class="fine" id="noteDate"></span></h3>
+      <div id="weeklyNote"><p>Loading numbers…</p></div>
+      <p class="fine">This note is generated from the numbers above by a fixed template. No figure in it is invented — if a number is missing, the note says so. Figures over ±30% in 24h are flagged as likely category-composition changes, not price moves.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="method">
+    <div class="panel-head"><h2>Methodology — read this before sharing a screenshot</h2></div>
+    <ul class="method-list">
+      <li><b>Alive = reserve ≥ $1,000 and 24h volume &gt; $0.</b> Dead = reserve &lt; $100. Zombie = in between. Thresholds are shown, not hidden, so you can disagree with them.</li>
+      <li><b>Survivorship bias, stated plainly:</b> <code>trending_pools</code> only lists pools that already survived long enough to trend — every trending pool in today's sample has a large reserve. The honest survival read comes from <code>new_pools</code> (births) plus the frozen Day-0 cohort over time. The curve above mixes both and labels its sample size per bucket.</li>
+      <li><b>Cross-section ≠ cohort:</b> today's curve compares pools of different ages observed on the same day. The Day-0 cohort (section 2) is the longitudinal answer; it matures on 13 Dec and 5 Jan.</li>
+      <li><b>Rate limits:</b> the public CoinGecko API sometimes answers 401/429 when busy. The app retries once, then falls back to the labelled snapshot in <code>data/</code> (6 Dec 2026 08:00 UTC) instead of showing nothing or inventing data. Direct per-pool lookup and OHLCV need the Pro/Analyst key — the app uses it automatically when served through <code>server.py</code> with <code>COINGECKO_API_KEY</code> set.</li>
+      <li><b>Solana use:</b> every pool row is Solana onchain data — pool address, DEX, creation time, reserve and volume, all on Solana. No wallet is needed to read it.</li>
+    </ul>
+    <p class="fine">Data: CoinGecko API. This project is not affiliated with CoinGecko, Pump.fun, Raydium, Meteora or Orca. Built 6 Dec 2026 for the Long Tail hackathon (Superteam × CoinGecko API), Analytics, Data &amp; Media track.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Pump Survival — built 6 Dec 2026 · Data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · Solana onchain pools · <a href="README.md">README</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
